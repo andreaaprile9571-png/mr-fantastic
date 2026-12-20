@@ -489,7 +489,7 @@ function buildSession(date,len,zones){
   shuffle(EX.filter(e=>e.a==="risc"),r).slice(0,L[2]).forEach(add);
   const calm=shuffle(EX.filter(e=>e.a==="calma"),r)[0];used.add(calm.id);
   const w=[...th.w,...(zones||[]).filter(z=>MAIN.includes(z))];
-  const pools={};MAIN.forEach(a=>pools[a]=shuffle(EX.filter(e=>e.a===a),r));
+  const pools={};[...new Set([...MAIN,...w])].forEach(a=>pools[a]=shuffle(EX.filter(e=>e.a===a),r));
   const total=()=>pick.reduce((t,e)=>t+dur(e)+PREP,0)+dur(calm)+PREP;
   let i=0,guard=0;
   while(total()<L[0]&&guard++<200){const a=guard<120?w[i++%w.length]:MAIN[i++%MAIN.length];const e=pools[a].find(x=>!used.has(x.id));if(e&&total()+dur(e)+PREP<=L[1])add(e)}
